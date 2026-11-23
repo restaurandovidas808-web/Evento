@@ -1,0 +1,4 @@
+Sube aquí los archivos finales (la web los detecta sola al recargar):
+  promo.mp4   → vídeo promocional (MP4, idealmente 1920x1080 o 1080x1920, < 30 MB)
+  flyer.jpg   → flyer/cartel (o flyer.png). Formato 4:5 (1080x1350) va muy bien.
+Si no hay archivos, la web muestra un cartel de texto en su lugar.
