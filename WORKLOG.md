@@ -10,3 +10,9 @@
 - Cierre de inscripciones: **10/12/2026**. Bloque de donación voluntaria visible (opcional; enlace en DONACION_URL).
 - Flyer regenerado en Canva (DAHbwuLVBF0) y exportado a public/media/flyer.png. El flyer antiguo "Evento solidario" (DAHbwdiA5E8) quedó obsoleto: borrarlo en Canva.
 - Pendiente de Moisés: proyecto Supabase, schema.sql, variables de entorno, publicación en Vercel, vídeo promo.
+
+## 23/11/2026 (noche) — Estado para mañana
+- Web en vivo: https://evento-sage-phi.vercel.app (proyecto "evento", cuenta moises group). /inscribete muestra 350 plazas.
+- Pendiente: probar inscripción → QR → escaneo → segundo escaneo; borrar las pruebas; rotar la clave secreta de Supabase (se pegó en el chat).
+- Vídeo promo en public/media/promo.mp4 (256x480, baja resolución).
+- Mañana: Moisés hará 30 vídeos; empezar por ahí.
