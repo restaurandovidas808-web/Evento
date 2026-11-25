@@ -16,3 +16,8 @@
 - Pendiente: probar inscripción → QR → escaneo → segundo escaneo; borrar las pruebas; rotar la clave secreta de Supabase (se pegó en el chat).
 - Vídeo promo en public/media/promo.mp4 (256x480, baja resolución).
 - Mañana: Moisés hará 30 vídeos; empezar por ahí.
+
+## 25/11/2026 — Aforo reducido a 300
+- Aforo pasa de 350 a 300 en `src/config/evento.ts`, `supabase/schema.sql` y README.
+- Al llegar a 300 inscritos, la web se cierra sola (`registrar_asistente` devuelve «agotado» y `leerAforo` marca cerradas). Cierre por fecha: 10/12/2026 23:59 (ya estaba).
+- Pendiente de Moisés: en Supabase → SQL Editor ejecutar `update config_evento set aforo = 300 where id = 1;` (la base de datos aún tiene 350 y es la que manda).

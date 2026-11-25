@@ -9,10 +9,10 @@ create extension if not exists pgcrypto;
 -- Una sola fila: el aforo. Cambiarlo aquí es lo que manda en el servidor.
 create table if not exists config_evento (
   id int primary key default 1 check (id = 1),
-  aforo int not null default 350,
+  aforo int not null default 300,
   creado_at timestamptz not null default now()
 );
-insert into config_evento (id, aforo) values (1, 350)
+insert into config_evento (id, aforo) values (1, 300)
   on conflict (id) do nothing;
 
 -- Una fila por persona inscrita.
