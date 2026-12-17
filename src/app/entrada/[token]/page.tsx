@@ -1,7 +1,7 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { evento } from "@/config/evento";
 import { supabaseServidor } from "@/lib/supabase";
-import { verificarToken } from "@/lib/token";
+import { tokenFirmado, verificarToken } from "@/lib/token";
 import { Cabecera, Pie } from "@/components/cabecera";
 import { BotonesEntrada } from "@/components/botones-entrada";
 
@@ -20,8 +20,20 @@ export default async function PaginaEntrada({
   const { nueva } = await searchParams;
 
   // Si la firma no cuadra, no se busca nada: ni siquiera se confirma que el uuid exista.
-  const uuid = verificarToken(decodeURIComponent(token));
-  if (!uuid) notFound();
+  const recibido = decodeURIComponent(token).trim();
+  const uuid = verificarToken(recibido);
+  if (!uuid) {
+    // El panel envió enlaces con el uuid sin firmar. El uuid es aleatorio (no se puede adivinar),
+    // así que si existe en la base de datos se lleva a la persona a su entrada firmada.
+    if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(recibido)) notFound();
+    const { data: existe } = await supabaseServidor()
+      .from("asistentes")
+      .select("token_uuid")
+      .eq("token_uuid", recibido)
+      .maybeSingle<{ token_uuid: string }>();
+    if (!existe) notFound();
+    redirect(`/entrada/${tokenFirmado(existe.token_uuid)}`);
+  }
 
   const { data: persona } = await supabaseServidor()
     .from("asistentes")

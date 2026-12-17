@@ -20,7 +20,7 @@ export const evento = {
     texto: "La entrada es gratuita. Si deseas colaborar con la obra de la iglesia, puedes hacerlo de forma voluntaria.",
   },
   // Aforo real de la sala. Se guarda también en la base de datos (tabla config_evento).
-  aforo: 350,
+  aforo: 300,
   entradaGratis: true,
   // Contacto que aparece en la web para dudas.
   whatsapp: "",

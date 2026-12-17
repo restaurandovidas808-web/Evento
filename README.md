@@ -1,6 +1,6 @@
 # Evento solidario · Cambrils · 17 dic 2026
 
-Web de inscripción gratuita con QR, aforo de 350 plazas, panel de organización y escáner de puerta.
+Web de inscripción gratuita con QR, aforo de 300 plazas, panel de organización y escáner de puerta.
 
 ## Qué hace
 - **Portada** con cartel, vídeo promocional (cuando subas el archivo), cómo funciona y contador de plazas en vivo.
@@ -24,7 +24,7 @@ Web de inscripción gratuita con QR, aforo de 350 plazas, panel de organización
 
 ## Cambiar datos del evento
 Todo está en `src/config/evento.ts`: fecha, lugar, textos, cierre de inscripciones, consentimiento y colores.
-El aforo real está en la tabla `config_evento` de Supabase (por defecto 350). Para cambiarlo: `update config_evento set aforo = 300 where id = 1;`
+El aforo real está en la tabla `config_evento` de Supabase (por defecto 300). Para cambiarlo: `update config_evento set aforo = 300 where id = 1;`
 
 ## Vídeo y flyer
 Pon los archivos en `public/media/`: `promo.mp4` y `flyer.jpg` (o `flyer.png`). Aparecen solos al recargar.
