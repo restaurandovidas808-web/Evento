@@ -21,3 +21,7 @@
 - Aforo pasa de 350 a 300 en `src/config/evento.ts`, `supabase/schema.sql` y README.
 - Al llegar a 300 inscritos, la web se cierra sola (`registrar_asistente` devuelve «agotado» y `leerAforo` marca cerradas). Cierre por fecha: 10/12/2026 23:59 (ya estaba).
 - Pendiente de Moisés: en Supabase → SQL Editor ejecutar `update config_evento set aforo = 300 where id = 1;` (la base de datos aún tiene 350 y es la que manda).
+
+## 17/12/2026 — Arreglo: «Ver QR» del panel no abría
+- El panel enlazaba a `/entrada/<uuid>` sin firma y la web respondía 404 (también en el botón WhatsApp). Ahora el enlace va firmado.
+- Los enlaces sin firma ya enviados redirigen a la entrada correcta.

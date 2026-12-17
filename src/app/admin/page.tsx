@@ -3,7 +3,9 @@ import { redirect } from "next/navigation";
 import { evento } from "@/config/evento";
 import { esAdmin } from "@/lib/sesion-admin";
 import { supabaseServidor } from "@/lib/supabase";
+import { headers } from "next/headers";
 import { leerAforo } from "@/lib/aforo";
+import { tokenFirmado } from "@/lib/token";
 import { formatearTelefono } from "@/lib/telefono";
 import { salirAdmin } from "@/app/actions";
 import { BuscadorInscritos } from "@/components/buscador-inscritos";
@@ -44,7 +46,10 @@ export default async function PanelAdmin() {
 
   const filas = data ?? [];
   const dentro = filas.filter((f) => f.entrado_at).length;
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  // El dominio sale de la propia visita: así el enlace de WhatsApp nunca apunta a localhost.
+  const cabeceras = await headers();
+  const host = cabeceras.get("host") ?? "";
+  const base = `${host.startsWith("localhost") ? "http" : "https"}://${host}`;
 
   return (
     <main className="envoltorio" style={{ padding: "24px 0 60px" }}>
@@ -112,7 +117,7 @@ export default async function PanelAdmin() {
               </tr>
             ) : null}
             {filas.map((f) => {
-              const enlace = `${base}/entrada/${f.token_uuid}`;
+              const enlace = `${base}/entrada/${tokenFirmado(f.token_uuid)}`;
               return (
                 <tr key={f.codigo} data-buscable={`${f.nombre} ${f.apellidos} ${f.telefono} ${f.codigo}`.toLowerCase()}>
                   <td>
